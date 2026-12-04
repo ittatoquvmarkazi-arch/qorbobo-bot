@@ -43,11 +43,11 @@ async def ism(m: Message):
     if ism.startswith("/") or not ism or len(ism) > 30:
         await m.answer("Faqat ism yozing (30 belgigacha).")
         return
+    if time.time() - oxirgi_aloqa["vaqt"] > 60:
+        await m.answer("💤 Kompyuter hozir o'chiq yoki dastur yopiq. boshlash.bat ni ishga tushirib, ismni qayta yuboring.")
+        return
     navbat.append({"id": uuid.uuid4().hex[:8], "ism": ism, "chat_id": m.chat.id})
-    if time.time() - oxirgi_aloqa["vaqt"] < 60:
-        await m.answer(f"🎬 {ism} uchun video Flow'da tayyorlanmoqda... ({len(navbat)}-navbat, 2–6 daqiqa)")
-    else:
-        await m.answer(f"📝 {ism} navbatga qo'shildi. Kompyuter hozir o'chiq — yoqilganda video avtomatik keladi.")
+    await m.answer(f"🎬 {ism} uchun video Flow'da tayyorlanmoqda... ({len(navbat)}-navbat, 2–6 daqiqa)")
 
 
 async def keyingi(request):
